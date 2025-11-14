@@ -22,7 +22,8 @@ hbs.registerPartials(
 );
 
 // (Optional) log to confirm at runtime
-console.log('Views directory:', path.join(__dirname, 'app_server', 'routes', 'views'));
+console.log('Views directory:', app.get('views'));
+
 
 // MIDDLEWARE
 app.use(logger('dev'));

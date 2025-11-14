@@ -1,7 +1,16 @@
-// app_server/controllers/travel.js
+var fs = require('fs');
 
-const travel = (req, res) => {
-  res.render('travel', { title: 'Travlr Getaways' });
+// Load trips from JSON file
+var trips = JSON.parse(
+  fs.readFileSync('./data/trips.json', 'utf8')
+);
+
+// GET travel view
+var travel = function (req, res) {
+  res.render('travel', {
+    title: 'Travlr Getaways',
+    trips: trips
+  });
 };
 
 module.exports = {
