@@ -1,16 +1,37 @@
-var fs = require('fs');
+// app_server/controllers/travel.js
 
-// Load trips from JSON file
-var trips = JSON.parse(
-  fs.readFileSync('./data/trips.json', 'utf8')
-);
+// Base URL for our API
+const apiOptions = {
+  server: 'http://localhost:3000'
+};
 
-// GET travel view
-var travel = function (req, res) {
-  res.render('travel', {
-    title: 'Travlr Getaways',
-    trips: trips
-  });
+const travel = (req, res) => {
+  const path = '/api/trips';
+  const url = apiOptions.server + path;
+
+  // Call the API
+  fetch(url)
+    .then(apiRes => {
+      if (!apiRes.ok) {
+        throw new Error(`API responded with status ${apiRes.status}`);
+      }
+      return apiRes.json();
+    })
+    .then(json => {
+      // console.log(json);   // useful for debugging
+      res.render('travel', {
+        title: 'Travlr Getaways',
+        trips: json           // trips from the API
+      });
+    })
+    .catch(err => {
+      // if something goes wrong, show the error view
+      res.status(500);
+      res.render('error', {
+        message: err.message,
+        error: err
+      });
+    });
 };
 
 module.exports = {

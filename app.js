@@ -7,9 +7,13 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var hbs = require('hbs');
 
+// Load the database (must happen before API controllers)
+require('./app_api/models/db');
+
 // ROUTES
-var indexRouter = require('./app_server/routes/index.js');
-var travlrRouter = require('./app_server/routes/travel.js');
+var indexRouter = require('./app_server/routes/index');
+var travlrRouter = require('./app_server/routes/travel');
+var apiRouter = require('./app_api/routes/index');
 
 var app = express();
 
@@ -21,9 +25,9 @@ hbs.registerPartials(
   path.join(__dirname, 'app_server', 'routes', 'views', 'partials')
 );
 
-// (Optional) log to confirm at runtime
-console.log('Views directory:', app.get('views'));
 
+// Optional log to confirm runtime views directory
+console.log('Views directory:', app.get('views'));
 
 // MIDDLEWARE
 app.use(logger('dev'));
@@ -35,6 +39,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 // ROUTES
 app.use('/', indexRouter);
 app.use('/travel', travlrRouter);
+app.use('/api', apiRouter);
 
 // CATCH 404 AND FORWARD TO ERROR HANDLER
 app.use(function (req, res, next) {
