@@ -25,7 +25,6 @@ hbs.registerPartials(
   path.join(__dirname, 'app_server', 'routes', 'views', 'partials')
 );
 
-
 // Optional log to confirm runtime views directory
 console.log('Views directory:', app.get('views'));
 
@@ -35,6 +34,18 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Enable CORS for API calls from Angular admin app
+app.use('/api', (req, res, next) => {
+  res.header('Access-Control-Allow-Origin', 'http://localhost:4200');
+  res.header(
+    'Access-Control-Allow-Headers',
+    'Origin, X-Requested-With, Content-Type, Accept'
+  );
+  // IMPORTANT: allow all verbs we will use
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
+  next();
+});
 
 // ROUTES
 app.use('/', indexRouter);

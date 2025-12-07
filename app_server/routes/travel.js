@@ -2,7 +2,7 @@
 var express = require('express');
 var router = express.Router();
 
-// link to the travel controller
+// link to the travel controller (server-side views)
 var ctrlTravel = require('../controllers/travel');
 
 // GET /travel

@@ -66,6 +66,6 @@ process.on('SIGTERM', () => {
 connect();
 
 // Import Mongoose schema
-require('./travlr');
+require('./travel');
 
 module.exports = mongoose;

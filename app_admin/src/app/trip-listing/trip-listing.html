@@ -1,0 +1,13 @@
+<div class="container mt-4">
+  <p>There are {{ tripsArray.length }} trips available.</p>
+
+  <div class="row" *ngIf="tripsArray.length > 0; else noTrips">
+    <div class="col-3" *ngFor="let trip of tripsArray">
+      <app-trip-card [trip]="trip"></app-trip-card>
+    </div>
+  </div>
+
+  <ng-template #noTrips>
+    <p>No trips found. Try adding one using the Add Trip button.</p>
+  </ng-template>
+</div>
