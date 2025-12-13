@@ -1,0 +1,47 @@
+<div class="container">
+  <h1>Log In</h1>
+
+  <form #loginForm="ngForm" (ngSubmit)="onLogin()" novalidate>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        class="form-control"
+        [(ngModel)]="email"
+        required
+        email
+      />
+      <div class="text-danger" *ngIf="loginForm.submitted && !email">
+        Email is required
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-top: 12px;">
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        class="form-control"
+        [(ngModel)]="password"
+        required
+      />
+      <div class="text-danger" *ngIf="loginForm.submitted && !password">
+        Password is required
+      </div>
+    </div>
+
+    <div class="text-danger" *ngIf="errorMessage" style="margin-top: 12px;">
+      {{ errorMessage }}
+    </div>
+
+    <div style="margin-top: 16px;">
+      <button type="submit" class="btn btn-primary">Log In</button>
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

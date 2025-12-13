@@ -1,9 +1,15 @@
-<div class="container mt-4">
-  <h1>Travlr Getaways Admin!</h1>
+<!-- Top Navigation Bar -->
+<app-navbar></app-navbar>
 
+<!-- Main Page Container -->
+<div class="container mt-4">
+  <h1>Travlr Getaways Admin</h1>
+
+  <!-- Add Trip Button -->
   <button class="btn btn-info mb-3" routerLink="/add-trip">
     Add Trip
   </button>
 
+  <!-- Routed Views Load Here -->
   <router-outlet></router-outlet>
 </div>

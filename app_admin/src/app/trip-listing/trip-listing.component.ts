@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+
 import { TripDataService } from '../services/trip-data.service';
 import { Trip } from '../models/trip';
 import { TripCardComponent } from '../trip-card/trip-card';
@@ -14,32 +15,34 @@ import { TripCardComponent } from '../trip-card/trip-card';
 })
 export class TripListingComponent implements OnInit {
   tripsArray: Trip[] = [];
-  message = '';
+  message = 'There are 0 trips available.';
 
   constructor(
     private tripDataService: TripDataService,
     private router: Router
-  ) {}
-
-  ngOnInit(): void {
-    this.tripDataService.getTrips().subscribe({
-      next: (trips: Trip[]) => {
-        this.tripsArray = trips;
-
-        if (trips.length > 0) {
-          this.message = `There are ${trips.length} trips available.`;
-        } else {
-          this.message = 'There were no trips retrieved from the database.';
-        }
-      },
-      error: (error: any) => {
-        console.log('Error: ', error);
-        this.message = 'There was an error retrieving trips.';
-      },
-    });
+  ) {
+    console.log('trip-listing constructor');
   }
 
-  public addTrip(): void {
-    this.router.navigate(['add-trip']);
+  ngOnInit(): void {
+    console.log('ngOnInit');
+    this.tripDataService.getTrips().subscribe({
+      next: (trips) => {
+        console.log(`There are ${trips.length} trips available.`);
+        this.tripsArray = trips;
+
+        if (this.tripsArray.length === 0) {
+          this.message =
+            'No trips found. Try adding one using the Add Trip button.';
+        } else {
+          this.message = `There are ${this.tripsArray.length} trips available.`;
+        }
+      },
+      error: (err) => {
+        console.error(err);
+        this.message =
+          'Sorry, something went wrong retrieving the trips.';
+      },
+    });
   }
 }

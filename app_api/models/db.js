@@ -67,5 +67,5 @@ connect();
 
 // Import Mongoose schema
 require('./travel');
-
+require('./user');   // your users schema
 module.exports = mongoose;

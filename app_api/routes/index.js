@@ -1,18 +1,17 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
 
-const tripsController = require('../controllers/trips');
+const authController = require("../controllers/authentication");
+const tripsController = require("../controllers/trips");
 
-// GET all trips + POST add trip
-router
-  .route('/trips')
-  .get(tripsController.tripsList)
-  .post(tripsController.tripsAddTrip);
+//  AUTH ROUTES
+router.post("/login", authController.login);
+router.post("/register", authController.register);
 
-// GET single trip by code + PUT update trip
-router
-  .route('/trips/:tripCode')
-  .get(tripsController.tripsFindByCode)
-  .put(tripsController.tripsUpdateTrip);
+//  TRIP ROUTES
+router.get("/trips", tripsController.tripsList);
+router.get("/trips/:tripCode", tripsController.tripsFindByCode);
+router.post("/trips", tripsController.tripsAddTrip);
+router.put("/trips/:tripCode", tripsController.tripsUpdateTrip);
 
 module.exports = router;
